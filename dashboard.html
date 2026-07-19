@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeXera — Dashboard</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="icon" href="logo.jpg">
+</head>
+<body data-protected="true">
+  <div data-site-header></div>
+
+  <main class="page-shell">
+    <span class="eyebrow">Tableau de bord personnel</span>
+    <h1 class="page-title">Votre progression en un coup d’œil.</h1>
+
+    <section class="dashboard-grid">
+      <article class="card metric-card">
+        <span class="metric-label">Série actuelle</span>
+        <div class="metric-value" id="streakDisplay" data-streak>0 jour</div>
+        <p>Revenez chaque jour pour maintenir votre rythme.</p>
+      </article>
+
+      <article class="card metric-card">
+        <span class="metric-label">Niveau d’évolution</span>
+        <div class="metric-value" id="levelDisplay">Niveau 1</div>
+        <p>Chaque défi et chaque exercice vous font progresser.</p>
+      </article>
+
+      <article class="card metric-card">
+        <span class="metric-label">Expérience</span>
+        <div class="metric-value" id="xpDisplay">0 XP</div>
+        <p>Accumulez de l’XP en passant à l’action.</p>
+      </article>
+
+      <article class="card metric-card">
+        <span class="metric-label">Défi de la semaine</span>
+        <div class="metric-value" id="progress">0/7 jours</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </article>
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <h2>Objectifs de la semaine</h2>
+        <p>Une structure simple pour rester concentré sur l’essentiel.</p>
+      </div>
+    </div>
+
+    <section class="two-column">
+      <article class="card">
+        <h3>Priorités</h3>
+        <p>• Terminer 3 leçons</p>
+        <p>• Écrire 2 réflexions dans le journal</p>
+        <p>• Maintenir une série de 7 jours</p>
+      </article>
+      <article class="card">
+        <h3>Prochaine étape</h3>
+        <p>Poursuivez votre défi actif ou consultez une nouvelle ressource.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="challenge.html">Continuer le défi</a>
+          <a class="btn btn-secondary" href="document2.html">Voir les contenus</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script type="module">
+    import { renderShell } from "./components.js";
+    renderShell("dashboard");
+    import "./app.js";
+  </script>
+</body>
+</html>

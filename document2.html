@@ -1,45 +1,50 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Documents - NeXera</title>
-    <link rel="stylesheet" href="style2.css">
-    <link rel="icon" href="image/logo.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeXera — Documents</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="icon" href="logo.jpg">
 </head>
-
 <body>
+  <div data-site-header></div>
 
-<header>
-    <h1>NeXera</h1>
-</header>
+  <main class="page-shell">
+    <span class="eyebrow">Bibliothèque NeXera</span>
+    <h1 class="page-title">Des ressources pour apprendre et agir.</h1>
+    <p class="hero-copy">Consultez vos documents, ajoutez des ressources personnelles et construisez votre bibliothèque.</p>
 
-<nav>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About us</a></li>
-        <li><a href="document2.html">Document</a></li>
-         <li><a href="challenge.html">Challenges</a></li>
-    </ul>
-</nav>
+    <section class="card" data-auth-only>
+      <h2>Ajouter une ressource</h2>
+      <form id="docForm">
+        <label for="docTitle">Titre</label>
+        <input id="docTitle" type="text" required>
+        
+        <label for="docUrl">Lien du document</label>
+        <input id="docUrl" type="url" placeholder="https://exemple.com/mon-document.pdf" required>
+        
+        <button class="btn btn-primary" type="submit">Ajouter à la bibliothèque</button>
+      </form>
+    </section>
 
- <h2>Documents</h2>
-    <p>Ici tu peux ajouter tes ressources, PDF ou articles.</p>
-
-
-<section class="section">
-    <div class="card">
-    <h3>Connaissance est la seule chose qui multiplie quand on la partage!</h3>
-    <a href="Documents N">Nos seances</a>
-    
-    
+    <div class="section-heading">
+      <div>
+        <h2>Documents disponibles</h2>
+        <p>La connaissance est la seule richesse qui se multiplie lorsqu’on la partage.</p>
+      </div>
     </div>
-</section>
 
-<script src="script.js"></script>
+    <section id="documentList" class="document-list"></section>
+  </main>
 
-<footer>
-    <p>© 2026 NeXera - Tous droits réservés</p>
-</footer>
+  <div data-site-footer></div>
 
+  <script type="module">
+    import { renderShell } from "./components.js";
+    renderShell("documents");
+    import "./app.js";
+    import "./documents.js";
+  </script>
 </body>
 </html>

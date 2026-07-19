@@ -1,41 +1,80 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>NeXera-Home</title>
-    <link rel="stylesheet" href="style2.css">
-    <link rel="icon" href="logo.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NeXera, plateforme de développement personnel.">
+  <title>NeXera — Accueil</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="icon" href="logo.jpg">
 </head>
-
 <body>
+  <div data-site-header></div>
 
-<header>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="fade-up">
+        <span class="eyebrow">Votre prochaine étape commence ici</span>
+        <h1 data-i18n="homeTitle">Construisez une version <span>plus forte</span> de vous-même.</h1>
+        <p class="hero-copy" data-i18n="homeText">
+          Apprenez, mettez en pratique et mesurez votre progression grâce à une expérience claire, motivante et communautaire.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="dashboard.html" data-i18n="continue">Continuer mon parcours</a>
+          <a class="btn btn-secondary" href="document2.html" data-i18n="discover">Découvrir les contenus</a>
+        </div>
+      </div>
 
-    <h1><b>NeXera</b></h1>
-    <img src="logo.jpg" width="300" length="300">
-</header>
-<nav>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">A propos</a></li>
-        <li><a href="document2.html">Document</a></li>
-        <li><a href="challenge.html">Challenges</a></li>
-    </ul>
-</nav>
+      <aside class="hero-panel fade-up hero-image-panel">
+        <img class="page-visual" src="middle.jpg" alt="Illustration principale de NeXera">
 
-<section class="hero">
-    <h2><b>Bienvenue sur NeXera<b></b></h2> 
-    <img src="middle.jpg">
+        <div class="quote-box">
+          <span class="badge">Citation du jour</span>
+          <p>« Le progrès durable commence par une action assez petite pour être répétée. »</p>
+          <small>NeXera Daily</small>
+        </div>
 
-    <p>Ton évolution commence ici.</p>
-    <p>Lire , Reflechir, grandir</p>
-</section>
+        <div class="stats-grid">
+          <div class="stat"><strong id="streakDisplay" data-streak>0 jour</strong><span>Série actuelle</span></div>
+          <div class="stat"><strong>7 jours</strong><span>Défi actif</span></div>
+          <div class="stat"><strong>24</strong><span>Leçons disponibles</span></div>
+          <div class="stat"><strong>4</strong><span>Parcours guidés</span></div>
+        </div>
+      </aside>
+    </section>
 
-<script src="script.js"></script>
+    <div class="section-heading">
+      <div>
+        <h2>Tout ce qu’il faut pour progresser</h2>
+        <p>Une expérience conçue pour transformer la connaissance en habitudes et les habitudes en résultats.</p>
+      </div>
+    </div>
 
-<footer>
-    <p>© 2026 NeXera - Tous droits réservés</p>
-</footer>
+    <section class="feature-grid">
+      <article class="card">
+        <div class="icon-tile">🎧</div>
+        <h3>Contenus multimédias</h3>
+        <p>Vidéos, audio, textes, résumés, exercices et ressources complémentaires.</p>
+      </article>
+      <article class="card">
+        <div class="icon-tile">🎯</div>
+        <h3>Défis concrets</h3>
+        <p>Des défis quotidiens, hebdomadaires et mensuels avec progression et récompenses.</p>
+      </article>
+      <article class="card">
+        <div class="icon-tile">📈</div>
+        <h3>Progression mesurable</h3>
+        <p>XP, niveaux, séries, objectifs et statistiques réunis dans votre tableau de bord.</p>
+      </article>
+    </section>
+  </main>
 
+  <div data-site-footer></div>
+
+  <script type="module">
+    import { renderShell } from "./components.js";
+    renderShell("home");
+    import "./app.js";
+  </script>
 </body>
 </html>

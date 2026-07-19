@@ -2,58 +2,210 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Challenges</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeXera — Défis</title>
   <link rel="stylesheet" href="style2.css">
-  
-<nav>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About us</a></li>
-        <li><a href="document2.html">Document</a></li>
-         <li><a href="challenge.html">Challenges</a></li>
-    </ul>
-</nav>
-
 </head>
 <body>
-<header>
-  <h1>Challenges & Mind Games</h1>
-</header>
-<section class="section">
-  <h2>🔥Progression</h2>
-  <p id="xpDisplay">XP: 0</p>
-  <p id="levelDisplay">Niveau: 1 (Beginner)</p>
-</section>
-<section class="section">
-  <h3>Challenge 7 jours</h3>
-  <button onclick="completeChallenge()">Valider journee</button>
-  <p id="progress">0/7</p>
-</section>
- 
-<section class="section">
-  <h2>Mini Game : Choix de vie</h2>
-  <p>Tu échoues. Que fais-tu ?</p>
-  <button onclick="lifeChoice('retry')">Réessayer</button>
-  <button onclick="lifeChoice('quit')">Abandonner</button>
-  <p id="gameResult"></p>
-</section>
+  <!-- L'en-tête sera injecté ici par components.js -->
+  <div data-site-header></div>
 
-<section class="section">
-  <h2>Journal Intime</h2>
-  <p>Écris ce que tu ressens vraiment :</p>
-  <textarea id="journalInput" placeholder="Tes pensées..."></textarea>
-  <button onclick="saveJournal()">Sauvegarder</button>
-  <button onclick="loadJournal()">Voir mes écrits</button>
-  <p id="journalDisplay"></p>
-</section>
+  <main class="page-shell">
+    <img class="page-banner" src="back.jpg" alt="Défis et progression personnelle">
+    <span class="eyebrow">Défis & mise en pratique</span>
+    <h1 class="page-title">Transformez l’intention en action.</h1>
 
-<section class="section">
-  <h2>Questions Introspectives</h2>
-  <p id="questionBox">Clique pour commencer</p>
-  <button onclick="newQuestion()">Nouvelle question</button>
-  <textarea id="answerBox" placeholder="Réponds ici..."></textarea>
-</section>
+    <section class="two-column">
+      <article class="card challenge-box" data-auth-only>
+        <span class="badge">Défi actif</span>
+        <h2>Défi de discipline — 7 jours</h2>
+        <p>Réalisez une action prioritaire chaque jour avant de consulter les réseaux sociaux.</p>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <strong id="progress">0/7 jours</strong>
+        <button class="btn btn-primary" id="btn-complete-challenge">Valider ma journée</button>
+      </article>
 
-<script src="script.js"></script>
+      <article class="card">
+        <span class="badge">Mini-jeu</span>
+        <h2>Choix de vie</h2>
+        <p>Vous échouez dans un projet important. Quelle est votre réaction ?</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-choice-retry">Analyser et recommencer</button>
+          <button class="btn btn-secondary" id="btn-choice-quit">Abandonner</button>
+        </div>
+        <p id="gameResult"></p>
+      </article>
+    </section>
+
+    <div class="section-heading">
+      <div><h2>Journal personnel</h2><p>Déposez vos pensées et observez votre progression.</p></div>
+    </div>
+
+    <section class="two-column">
+      <article class="card" data-auth-only>
+        <label for="journalInput">Réflexion du jour</label>
+        <textarea id="journalInput" placeholder="Qu’avez-vous appris ? Qu’allez-vous appliquer ?"></textarea>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-save-journal">Sauvegarder</button>
+          <button class="btn btn-secondary" id="btn-load-journal">Actualiser</button>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Votre dernière réflexion</h3>
+        <div id="journalDisplay">Connectez-vous pour consulter votre journal.</div>
+      </article>
+    </section>
+
+    <div class="section-heading">
+      <div><h2>Question introspective</h2><p>Une question aléatoire pour approfondir votre réflexion.</p></div>
+    </div>
+
+    <section class="card">
+      <h3 id="questionBox">Cliquez pour recevoir une question.</h3>
+      <button class="btn btn-secondary" id="btn-new-question">Nouvelle question</button>
+    </section>
+  </main>
+
+  <!-- Le pied de page sera injecté ici par components.js -->
+  <div data-site-footer></div>
+
+  <script type="module">
+    import { renderShell } from "./components.js";
+    renderShell("challenges");
+
+    // Importation de la configuration Firebase Auth depuis ton fichier existant
+    import { auth } from "./firebase-config.js"; 
+    import "./app.js"; 
+
+    // --- FONCTION DE VÉRIFICATION MEMBRE/ACCÈS ---
+    function verifierStatutMembre() {
+      // Retourne vrai si un utilisateur Firebase est bien connecté
+      return auth.currentUser !== null;
+    }
+
+    // --- LOGIQUE DU DÉFI DE DISCIPLINE (RÈGLE DES 24 HEURES + VÉRIFICATION) ---
+    function actualiserAffichageDefi() {
+      const joursValides = parseInt(localStorage.getItem("challengeProgress") || "0", 10);
+      const progressText = document.getElementById("progress");
+      const progressFill = document.getElementById("progressFill");
+
+      if (progressText) progressText.innerText = `${joursValides}/7 jours`;
+      if (progressFill) progressFill.style.width = `${(joursValides / 7) * 100}%`;
+    }
+
+    document.getElementById("btn-complete-challenge")?.addEventListener("click", () => {
+      // Blocage si non connecté / non membre
+      if (!verifierStatutMembre()) {
+        alert("Action impossible. Vous devez être connecté et membre de NeXera pour effectuer les défis.");
+        return;
+      }
+
+      const maintenant = new Date().getTime();
+      const derniereValidation = localStorage.getItem("lastChallengeValidation");
+      const delai24h = 86400000; // 24 heures en millisecondes
+
+      if (derniereValidation && (maintenant - derniereValidation < delai24h)) {
+        const tempsRestantMs = delai24h - (maintenant - derniereValidation);
+        const heuresRestantes = Math.floor(tempsRestantMs / (1000 * 60 * 60));
+        const minutesRestantes = Math.floor((tempsRestantMs % (1000 * 60 * 60)) / (1000 * 60));
+
+        alert(`Désolé, vous devez attendre encore ${heuresRestantes}h et ${minutesRestantes}min avant de valider votre prochaine journée !`);
+      } else {
+        localStorage.setItem("lastChallengeValidation", maintenant);
+        
+        let progressionActuelle = parseInt(localStorage.getItem("challengeProgress") || "0", 10);
+        if (progressionActuelle < 7) {
+          progressionActuelle += 1;
+          localStorage.setItem("challengeProgress", progressionActuelle);
+        }
+
+        actualiserAffichageDefi();
+        alert("Félicitations ! Votre journée a été validée avec succès. Continuez ainsi !");
+      }
+    });
+
+    // --- LOGIQUE DU MINI-JEU CHOIX DE VIE (Accessible à tous) ---
+    document.getElementById("btn-choice-retry")?.addEventListener("click", () => {
+      const result = document.getElementById("gameResult");
+      if (result) result.innerText = "Excellent choix ! L'échec est une étape vers la réussite.";
+    });
+
+    document.getElementById("btn-choice-quit")?.addEventListener("click", () => {
+      const result = document.getElementById("gameResult");
+      if (result) result.innerText = "Dommage... Relevez-vous, NeXera est là pour vous aider !";
+    });
+
+    // --- LOGIQUE DU JOURNAL PERSONNEL (VÉRIFICATION) ---
+    document.getElementById("btn-save-journal")?.addEventListener("click", () => {
+      if (!verifierStatutMembre()) {
+        alert("Action impossible. Vous devez être connecté pour utiliser le journal personnel.");
+        return;
+      }
+
+      const input = document.getElementById("journalInput");
+      if (input && input.value.trim() !== "") {
+        localStorage.setItem("latestJournal", input.value);
+        const display = document.getElementById("journalDisplay");
+        if (display) display.innerText = input.value;
+        input.value = ""; 
+        alert("Réflexion sauvegardée !");
+      } else {
+        alert("Veuillez écrire quelque chose avant de sauvegarder.");
+      }
+    });
+
+    document.getElementById("btn-load-journal")?.addEventListener("click", () => {
+      if (!verifierStatutMembre()) {
+        alert("Action impossible. Vous devez être connecté pour charger votre journal.");
+        return;
+      }
+
+      const saved = localStorage.getItem("latestJournal");
+      const display = document.getElementById("journalDisplay");
+      if (display) {
+        display.innerText = saved ? saved : "Aucune réflexion enregistrée.";
+      }
+    });
+
+    // --- LOGIQUE DE LA QUESTION INTROSPECTIVE (Accessible à tous) ---
+    const questions = [
+      "Quelle est votre plus grande victoire cette semaine ?",
+      "Qu'est-ce qui vous freine le plus aujourd'hui ?",
+      "Si vous deviez changer une seule habitude demain, ce serait quoi ?",
+      "Quel apprentissage tirez-vous de votre dernier échec ?",
+      "Êtes-vous fier de la manière dont vous avez investi votre temps aujourd'hui ?"
+    ];
+
+    document.getElementById("btn-new-question")?.addEventListener("click", () => {
+      const box = document.getElementById("questionBox");
+      if (box) {
+        const randomIndex = Math.floor(Math.random() * questions.length);
+        box.innerText = questions[randomIndex];
+      }
+    });
+
+    // --- ÉCOUTE DE L'ÉTAT DE CONNEXION FIREBASE POUR L'AFFICHAGE ---
+    auth.onAuthStateChanged((user) => {
+      const displayJournal = document.getElementById("journalDisplay");
+      
+      if (user) {
+        // L'utilisateur est membre/connecté : on affiche ses données
+        const savedJournal = localStorage.getItem("latestJournal");
+        if (displayJournal) {
+          displayJournal.innerText = savedJournal ? savedJournal : "Aucune réflexion enregistrée pour le moment.";
+        }
+        actualiserAffichageDefi();
+      } else {
+        // L'utilisateur n'est pas connecté
+        if (displayJournal) {
+          displayJournal.innerText = "Connectez-vous pour consulter votre journal.";
+        }
+        // Optionnel : masquer ou griser visuellement les éléments avec [data-auth-only]
+        document.querySelectorAll("[data-auth-only]").forEach(el => {
+          el.style.opacity = "0.7"; // Donne un effet "verrouillé" si non connecté
+        });
+      }
+    });
+  </script>
 </body>
 </html>

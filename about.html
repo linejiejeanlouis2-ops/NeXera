@@ -1,80 +1,70 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>About - NeXera</title>
-    <link rel="stylesheet" href="style2.css">
-    <link rel="icon" href="logo.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeXera — À propos</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="icon" href="logo.jpg">
 </head>
-
 <body>
+  <div data-site-header></div>
 
-<header>
-    <h1>About NeXera</h1>
-</header>
+  <main class="page-shell">
+    <img class="page-banner" src="front.jpg" alt="Présentation de NeXera">
+    <span class="eyebrow">À propos de NeXera</span>
+    <h1 class="page-title">Grandir avec clarté, discipline et intention.</h1>
 
-<nav>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About us</a></li>
-        <li><a href="document2.html">Document</a></li>
-         <li><a href="challenge.html">Challenges</a></li>
-    </ul>
-</nav>
- <section class="section">
-  <h2>🌍 Vision & Mission</h2>
-  <p>
-    NeXera a pour vision de créer un espace où chaque individu peut évoluer mentalement,
-    émotionnellement et intellectuellement. Dans un monde rempli de distractions,
-    notre mission est de ramener la clarté, la conscience et la discipline à travers
-    des contenus profonds et des expériences interactives.
-  </p>
-</section>
+    <section class="two-column">
+      <article class="card">
+        <h2>Vision & mission</h2>
+        <p>NeXera veut créer un espace où chacun peut progresser mentalement, émotionnellement et intellectuellement.</p>
+        <p>Notre mission est de transformer des idées profondes en expériences simples, interactives et applicables au quotidien.</p>
+      </article>
 
-<section class="section">
-  <h2>📖 Notre Histoire</h2>
-  <p>
-    L’idée de NeXera est née d’un besoin personnel : comprendre le monde,
-    structurer mes pensées et évoluer en tant qu’individu. 
-    Ce qui n’était au départ qu’une simple écriture occasionnelle est devenu
-    une vision plus grande.
-  </p>
+      <article class="card">
+        <h2>Notre histoire</h2>
+        <p>NeXera est né d’un besoin personnel : mieux comprendre le monde, structurer ses pensées et progresser avec constance.</p>
+        <p>Ce qui était une pratique d’écriture est devenu une plateforme dédiée à la croissance personnelle.</p>
+      </article>
+    </section>
 
-  <p>
-    Ce projet a pris forme grâce à mon parcours, à mon évolution personnelle,
-    et au soutien d’environnements comme SVM VMS et le club social,
-    qui m’ont permis de transformer une idée en réalité.
-  </p>
-</section>
+    <div class="section-heading">
+      <div>
+        <h2>Ce que nous offrons</h2>
+        <p>Des outils pour apprendre, réfléchir, agir et mesurer son évolution.</p>
+      </div>
+    </div>
 
-<section class="section">
-  <h2>🚀 Ce que nous offrons</h2>
-  <ul>
-    <li>📚 Des documents de développement personnel profonds et analytiques</li>
-    <li>🎯 Des challenges pour améliorer discipline et mindset</li>
-    <li>🧠 Des espaces de réflexion et d’introspection</li>
-    <li>🎮 Des expériences interactives pour apprendre autrement</li>
-    <li>🌱 Une plateforme pour évoluer chaque jour</li>
-  </ul>
-</section>
+    <section class="feature-grid">
+      <article class="card"><h3>Documents approfondis</h3><p>Des analyses structurées et des ressources téléchargeables.</p></article>
+      <article class="card"><h3>Défis pratiques</h3><p>Des actions concrètes pour renforcer discipline, confiance et résilience.</p></article>
+      <article class="card"><h3>Journal personnel</h3><p>Un espace privé pour observer votre évolution et clarifier vos décisions.</p></article>
+    </section>
 
-<section class="section">
-  <h2>📩 Contact</h2>
-  <form action="https://formspree.io/f/TON_ID" method="Post">
-    <input type="text" name="name" placeholder="Nom" required>
-    <input type="email" name="email" placeholder="email" required>
-    <input type="message" name="message" placeholder="message" required>
-    <button type="submit">Envoyer</button>
-  </form>
-   
-</section>
+    <div class="section-heading">
+      <div><h2>Contact</h2><p>Envoyez un message directement depuis la plateforme.</p></div>
+    </div>
 
-<p><strong>"NeXera n’est pas juste une plateforme. C’est une évolution."</strong></p>
-<script src="script.js"></script>
+    <section class="card form-card">
+      <form action="https://formspree.io/f/mnjeqyav" method="POST">
+        <label for="name">Nom</label>
+        <input id="name" type="text" name="name" required>
+        <label for="email">Courriel</label>
+        <input id="email" type="email" name="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+        <button class="btn btn-primary" type="submit">Envoyer le message</button>
+      </form>
+    </section>
+  </main>
 
-<footer>
-    <p>© 2026 NeXera - Tous droits réservés</p>
-</footer>
+  <div data-site-footer></div>
 
+  <script type="module">
+    import { renderShell } from "./components.js";
+    renderShell("about");
+    import "./app.js";
+  </script>
 </body>
 </html>

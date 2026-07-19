@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeXera — Connexion</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="icon" href="logo.jpg">
+</head>
+<body>
+  <div data-site-header></div>
+
+  <main class="page-shell">
+    <section class="card form-card fade-up">
+      <span class="eyebrow">Espace membre</span>
+      <h1 style="font-size:2.4rem;letter-spacing:-0.05em;">Connexion / inscription</h1>
+      <p>Retrouvez votre progression, vos défis et votre journal personnel.</p>
+
+      <form id="authForm">
+        <label for="authEmail">Courriel</label>
+        <input id="authEmail" type="email" autocomplete="email" required>
+
+        <label for="authPassword">Mot de passe</label>
+        <input id="authPassword" type="password" minlength="6" autocomplete="current-password" required>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Se connecter</button>
+          <button class="btn btn-secondary" type="button" id="btnRegister">Créer un compte</button>
+        </div>
+      </form>
+
+      <p id="authMessage" class="form-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script type="module">
+    import { renderShell } from "./components.js";
+    renderShell("");
+    import "./app.js";
+    import "./auth.js";
+  </script>
+</body>
+</html>
